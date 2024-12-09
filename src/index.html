@@ -1,13 +1,117 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <title>BidNow</title>
-  <base href="/">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
-</head>
-<body>
-  <app-root></app-root>
-</body>
+<!DOCTYPE html>
+<html lang="en" style="font-family: verdana, geneva, sans-serif;">
+  <head>
+    <title>Online Auction Bazaar</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300&display=swap"
+      rel="stylesheet"
+    />
+    
+  </head>
+  <body>
+    <div class="signup-box">
+      <h1>BIDNOW</h1>
+      <h3>Sign Up</h3>
+      <form id="signupForm">
+        <label>First Name</label>
+        <input type="text" placeholder="" required />
+        <label>Last Name</label>
+        <input type="text" placeholder="" required />
+        <label>Email</label>
+        <input type="email" placeholder="" required />
+        <label>Password</label>
+        <input type="password" placeholder="" required />
+        <label>Confirm Password</label>
+        <input type="password" placeholder="" required />
+        <input
+          type="submit"
+          value="Submit"
+          id="submitBtn"
+          disabled
+        />
+      </form>
+      <p>
+        By clicking the Sign Up button, you agree to our <br />
+        <a href="#" onclick="openTermsModal()">Terms and Conditions</a> and
+        <a href="#" onclick="openPrivacyPolicyModal()">Privacy Policy</a>
+      </p>
+    </div>
+    <p class="para-2">
+      Already have an account? <a href="login.html">Login here</a>
+    </p>
+
+    <!-- Terms and Conditions Modal -->
+    <div id="termsModal" class="modal">
+      <div class="modal-content">
+        <span class="close" onclick="closeTermsModal()">&times;</span>
+        <h2>Terms and Conditions</h2>
+        <p>
+          By signing up for this service, you agree to abide by all rules and
+          policies. Please read our full terms for more details.
+        </p>
+        <p>
+          This service is provided "as is" without any guarantees. Any disputes
+          will be governed by applicable laws.
+        </p>
+        <div class="agree-section">
+          <input
+            type="checkbox"
+            id="agreeCheckbox"
+            onclick="enableSubmitButton()"
+          />
+          <label for="agreeCheckbox">I agree to the Terms and Conditions</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Privacy Policy Modal -->
+    <div id="privacyPolicyModal" class="modal">
+      <div class="modal-content">
+        <span class="close" onclick="closePrivacyPolicyModal()">&times;</span>
+        <h2>Privacy Policy</h2>
+        <p>
+          Your privacy is important to us. We collect your data to provide you
+          with a seamless experience on our platform. Rest assured, your
+          personal information will not be shared without your consent.
+        </p>
+        <p>
+          Please read our privacy guidelines carefully to understand how we
+          handle your data.
+        </p>
+      </div>
+    </div>
+
+    <app-root></app-root>
+
+    <script>
+      // Functions to handle modal visibility
+      function openTermsModal() {
+        document.getElementById('termsModal').style.display = 'flex';
+      }
+
+      function closeTermsModal() {
+        document.getElementById('termsModal').style.display = 'none';
+      }
+
+      function openPrivacyPolicyModal() {
+        document.getElementById('privacyPolicyModal').style.display = 'flex';
+      }
+
+      function closePrivacyPolicyModal() {
+        document.getElementById('privacyPolicyModal').style.display = 'none';
+      }
+
+      // Enable submit button when checkbox is checked
+      function enableSubmitButton() {
+        const checkbox = document.getElementById('agreeCheckbox');
+        const submitBtn = document.getElementById('submitBtn');
+        if (checkbox.checked) {
+          submitBtn.disabled = false; // Enable submit button
+        } else {
+          submitBtn.disabled = true; // Disable submit button
+        }
+      }
+    </script>
+  </body>
 </html>
