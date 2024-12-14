@@ -43,7 +43,7 @@
   width: 100%;
   padding: 10px;
   border: none;
-  background-color: #10ca29f4;
+  background-color: #32cd32;
   color: white;
   font-size: 16px;
   font-weight: bold;
@@ -52,7 +52,7 @@
 }
 
 .btn:hover {
-  background-color: #197feb;
+  background-color: #28a745;
 }
 
 
@@ -63,17 +63,13 @@
 
 .forgot-password a {
   text-decoration: none;
-  color: #6e8efb;
+  color: #32cd32;
   font-size: 14px;
   font-family: 'Roboto', sans-serif;
   font-weight: bold;
   transition: color 0.3s ease, text-shadow 0.3s ease;
 }
 
-.forgot-password a:hover {
-  color: #4a6cf7;
-  text-shadow: 0 2px 5px rgba(74, 108, 247, 0.5);
-}
 
 .signup {
   text-align: center;
@@ -88,13 +84,9 @@
 
 .signup a {
   text-decoration: none;
-  color: #6e8efb;
+  color: #32cd32;
   font-weight: bold;
   transition: color 0.3s ease;
-}
-
-.signup a:hover {
-  color: #4a6cf7;
 }
 
 .center-text {
