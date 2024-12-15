@@ -1,4 +1,3 @@
-/* login.component.css */
 .login-container {
   display: flex;
   justify-content: center;
@@ -43,16 +42,11 @@
   width: 100%;
   padding: 10px;
   border: none;
-  background-color: #32cd32;
   color: white;
   font-size: 16px;
   font-weight: bold;
   border-radius: 4px;
   cursor: pointer;
-}
-
-.btn:hover {
-  background-color: #28a745;
 }
 
 
@@ -63,7 +57,6 @@
 
 .forgot-password a {
   text-decoration: none;
-  color: #32cd32;
   font-size: 14px;
   font-family: 'Roboto', sans-serif;
   font-weight: bold;
@@ -84,7 +77,6 @@
 
 .signup a {
   text-decoration: none;
-  color: #32cd32;
   font-weight: bold;
   transition: color 0.3s ease;
 }
@@ -95,5 +87,4 @@
   font-size: 28px;
   font-weight: bold;
   color: #333;
-  /* font-family: 'Roboto', sans-serif; */
 }
