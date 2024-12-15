@@ -1,0 +1,73 @@
+<div class="login-container">
+  <form
+    #loginForm="ngForm"
+    (ngSubmit)="onSubmit(loginForm)"
+    class="login-form"
+    novalidate
+  >
+    <h1 class="center-text">BidNow</h1>
+    <h2>Login</h2>
+
+    <div class="form-group">
+      <label for="email">Email:</label>
+      <input
+        type="email"
+        id="email"
+        [(ngModel)]="user.email"
+        name="email"
+        required
+        email
+        placeholder="Enter your email"
+        #email="ngModel"
+        class="form-control"
+      />
+      <div *ngIf="loginForm.submitted && email.invalid" class="error">
+        <small *ngIf="email.errors?.['required']">Email is required.</small>
+        <small *ngIf="email.errors?.['email']"
+          >Enter a valid email address.</small
+        >
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="password">Password:</label>
+      <input
+        type="password"
+        id="password"
+        [(ngModel)]="user.password"
+        name="password"
+        required
+        minlength="8"
+        placeholder="Enter your password"
+        #password="ngModel"
+        class="form-control"
+      />
+      <div *ngIf="loginForm.submitted && password.invalid" class="error">
+        <small *ngIf="password.errors?.['required']"
+          >Password is required.</small
+        >
+        <small *ngIf="password.errors?.['minlength']">
+          Password must be at least 8 characters long.
+        </small>
+      </div>
+    </div>
+
+    <button type="submit" class="btn">Login</button>
+
+    <div class="forgot-password">
+      <a routerLink="/forgot-password">Forgot Password?</a>
+    </div>
+
+    <div class="signup">
+      <p>
+        Don't have an account ?
+        <a
+          routerLink="/register"
+          class="font-semibold underline transition-all duration-150 ease-linear text-slate-500 dark:text-zink-200 hover:text-custom-500 dark:hover:text-custom-500"
+        >
+          Register here</a
+        >
+      </p>
+    </div>
+  </form>
+</div>
