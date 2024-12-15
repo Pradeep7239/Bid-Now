@@ -1,13 +1,11 @@
 body {
-  font-family: Arial, sans-serif;
   margin: 0;
   padding: 0;
-  
   display: flex;
   justify-content: center;
   align-items: center;
   height: 100vh;
-  flex-direction: row; /* Align containers side by side */
+  flex-direction: row;
 }
 
 .container {
@@ -42,7 +40,7 @@ h1, h2 {
 
 .form-group {
   margin-bottom: 15px;
-  text-align: left; /* Aligns labels and inputs to the left */
+  text-align: left;
 }
 
 
@@ -59,7 +57,7 @@ select {
   margin-top: 5px;
   border-radius: 5px;
   border: 1px solid #ccc;
-  padding-left: 30px; /* To make room for icons */
+  padding-left: 30px;
 }
 
 input[type="text"], input[type="email"], input[type="password"], select {
@@ -67,25 +65,24 @@ input[type="text"], input[type="email"], input[type="password"], select {
 }
 
 input[type="text"]::before, input[type="email"]::before, input[type="password"]::before {
-  content: '\f007';  /* Unicode for user icon */
+  content: '\f007';
   font-family: 'FontAwesome';
   position: absolute;
   left: 7px;
   top: 50%;
   transform: translateY(-50%);
-  color: #333;  /* Dark gray color for visibility */
+  color: #333;
 }
 
 input[type="email"]::before {
-  content: '\f0e0';  /* Unicode for envelope icon */
+  content: '\f0e0';
 }
 
 input[type="password"]::before {
-  content: '\f023';  /* Unicode for lock icon */
+  content: '\f023';
 }
 
 .btn {
-  background-color: #32cd32;
   color: white;
   border: none;
   padding: 10px 20px;
@@ -96,9 +93,6 @@ input[type="password"]::before {
   width: 100%;
 }
 
-.btn:hover {
-  background: linear-gradient(to bottom right, #3edc87, #25a368);
-}
 
 .fa {
   margin-right: 5px;
@@ -106,13 +100,13 @@ input[type="password"]::before {
 
 .icon-label {
   display: flex;
-  align-items: center; /* Aligns icon and text in a row by default */
-  gap: 8px; /* Adds spacing between the icon and text */
-  font-size: 1rem; /* Ensures consistent font size */
-  margin-bottom: 5px; /* Adds space between label and input box */
+  align-items: center;
+  gap: 8px;
+  font-size: 1rem;
+  margin-bottom: 5px;
 }
 
 .icon-label i {
-  font-size: 1.2rem; /* Slightly increases icon size */
-  color: #333; /* Adjusts icon color for better readability */
+  font-size: 1.2rem;
+  color: #333;
 }

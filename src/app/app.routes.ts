@@ -4,13 +4,13 @@ import {NgModule} from '@angular/core';
 
 import { LandingpageComponent } from './Pages/landingpage/landingpage.component';
 import { RegisterpageComponent } from './Pages/registerpage/registerpage.component';
-import { LoginpageComponent } from './Pages/login/loginpage.component';
+import { LoginComponent } from './Pages/login/login.component';
 
 
 export const routes: Routes = [
   { path: '', component: LandingpageComponent },
   { path: 'register', component: RegisterpageComponent },
-  {path:'login',component:LoginpageComponent},
+  {path:'login',component:LoginComponent},
 ];
 
 @NgModule({
