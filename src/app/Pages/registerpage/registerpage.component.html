@@ -1,1 +1,70 @@
-<p>registerpage works!</p>
+<div class="container">
+  <h1>Bidnow</h1>
+  <div class="signup-container">
+    <form [formGroup]="registerForm" (ngSubmit)="registerSubmited()">
+      <h2>Sign Up</h2>
+      <div class="form-group">
+        <label for="name">
+          <i class="fa fa-user"></i> Name:
+        </label>
+        <input type="text" id="name" formControlName="name" placeholder="Enter your name" />
+        <div class="form-text text-danger" *ngIf="Name.errors?.['required'] && (Name.touched || Name.dirty)">
+          *Name is required
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="username">
+          <i class="fa fa-user"></i> Username:
+        </label>
+        <input type="text" id="username" formControlName="username" placeholder="Enter your username" />
+        <div class="form-text text-danger" *ngIf="Username.errors?.['required'] && (Username.touched || Username.dirty)">
+          *Username is required
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="email">
+          <i class="fa fa-envelope"></i> Email ID:
+        </label>
+        <input type="email" id="email" formControlName="email" placeholder="Enter your email" />
+        <div class="form-text text-danger" *ngIf="Email.errors?.['required'] && (Email.touched || Email.dirty)">
+          *Email is required
+        </div>
+        <div class="form-text text-danger" *ngIf="Email.errors?.['email'] && (Email.touched || Email.dirty)">
+          *Email is invalid
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="password">
+          <i class="fa fa-lock"></i> Password:
+        </label>
+        <input type="password" id="password" formControlName="password" placeholder="Enter your password" />
+        <div class="form-text text-danger" *ngIf="Password.errors?.['required'] && (Password.touched || Password.dirty)">
+          *Password is required
+        </div>
+        <div class="form-text text-danger" *ngIf="Password.errors?.['minlength'] && (Password.touched || Password.dirty)">
+          *Password must be at least 8 characters long
+        </div>
+        <div class="form-text text-danger" *ngIf="Password.errors?.['pattern'] && (Password.touched || Password.dirty)">
+          *Password must contain at least one uppercase letter, one lowercase letter, one number, and one special character
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="signup-as">Signup as:</label>
+        <select id="signup-as" formControlName="signup">
+          <option>Select</option>
+          <option>Auctioneer</option>
+          <option>Bidder</option>
+        </select>
+        <div class="form-text text-danger" *ngIf="SignUp.errors?.['required'] && (SignUp.touched || SignUp.dirty)">
+          *Select one
+        </div>
+      </div>
+      <button type="submit" [disabled]="registerForm.invalid" class="btn">Sign Up</button>
+    </form>
+  </div>
+  <div class="login-container">
+    <h2>Login as</h2>
+    <button class="btn">Auctioneer</button>
+    <button class="btn">Bidder</button>
+  </div>
+</div>
