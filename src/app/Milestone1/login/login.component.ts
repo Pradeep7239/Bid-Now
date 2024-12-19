@@ -18,11 +18,11 @@ export class LoginComponent {
 
   onSubmit(loginForm:NgForm) {
     if (loginForm.valid) {
-      console.log('Login successful:', this.user);
+      alert('Login successful:');
 
       loginForm.resetForm();
     } else {
-      console.error('Form is invalid. Please fill all required fields correctly.');
+      alert('Form is invalid. Please fill all required fields correctly.');
     }
   }
 }
