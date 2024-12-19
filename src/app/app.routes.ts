@@ -1,11 +1,10 @@
 import { RouterModule , Routes } from '@angular/router';
 import {NgModule} from '@angular/core';
 
-
-import { LandingpageComponent } from './Pages/landingpage/landingpage.component';
-import { RegisterpageComponent } from './Pages/registerpage/registerpage.component';
-import { LoginComponent } from './Pages/login/login.component';
-import { ForgotPasswordComponent } from './Pages/forgotpassword/forgotpassword.component';
+import { LandingpageComponent } from './Milestone1/landingpage/landingpage.component';
+import { RegisterpageComponent } from './Milestone1/registerpage/registerpage.component';
+import { LoginComponent } from './Milestone1/login/login.component';
+import { ForgotPasswordComponent } from './Milestone1/forgotpassword/forgotpassword.component';
 
 export const routes: Routes = [
   { path: '', component: LandingpageComponent },
