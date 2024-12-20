@@ -32,14 +32,9 @@ export class RegisterpageComponent implements OnInit {
 
   registerSubmited() {
     if (this.registerForm.valid) {
-      alert('Signup successful'); // Pop-up message
+      this.router.navigate(['/home']);
       this.registerForm.reset(); // Reset the form after successful submission
     }
-    this.router.navigate(['/login'],
-      {queryParams:{email:this.registerForm.value.email,
-        password:this.registerForm.value.password,
-      },
-    });
   }
 
   get Name(): FormControl {
