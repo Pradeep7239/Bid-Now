@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NgForm } from '@angular/forms';
-import {RouterModule} from '@angular/router'
+import {Router, RouterModule} from '@angular/router'
 @Component({
   selector: 'app-login',
   templateUrl: './login.component.html',
@@ -15,10 +15,12 @@ export class LoginComponent {
     email: '',
     password: ''
   };
+  
+  constructor(private router: Router){}
 
   onSubmit(loginForm:NgForm) {
     if (loginForm.valid) {
-      alert('Login successful:');
+      this.router.navigate(['/home']);
 
       loginForm.resetForm();
     } else {

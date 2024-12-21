@@ -34,9 +34,11 @@ export class AuctionListProductComponent {
     if (this.productForm.valid) {
       const product = {
         ...this.productForm.value,
-        productImage: this.selectedImage ? URL.createObjectURL(this.selectedImage) : null,
+        productImage: this.selectedImage ? 
+          (typeof this.selectedImage === 'string' ? this.selectedImage : URL.createObjectURL(this.selectedImage)) 
+          : null,
       };
-
+  
       if (this.editMode && this.editIndex !== null) {
         this.products[this.editIndex] = product;
         this.editMode = false;
@@ -46,11 +48,12 @@ export class AuctionListProductComponent {
         this.products.push(product);
         alert('Product added successfully!');
       }
-
+  
       this.productForm.reset();
       this.selectedImage = null;
     }
   }
+  
 
   onImageUpload(event: Event) {
     const input = event.target as HTMLInputElement;
@@ -72,7 +75,7 @@ export class AuctionListProductComponent {
       sessionTime: product.sessionTime,
     });
 
-    this.selectedImage = null;
+    this.selectedImage = product.productImage;
   }
 
   onDelete(index: number) {

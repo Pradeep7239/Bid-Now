@@ -1,12 +1,12 @@
 import { RouterModule , Routes } from '@angular/router';
 import {NgModule} from '@angular/core';
-
 import { LandingpageComponent } from './Milestone1/landingpage/landingpage.component';
 import { RegisterpageComponent } from './Milestone1/registerpage/registerpage.component';
 import { LoginComponent } from './Milestone1/login/login.component';
 import { ForgotPasswordComponent } from './Milestone1/forgotpassword/forgotpassword.component';
 import { ListProductComponent } from './Milestone2/list-product/list-product.component';
 import { AuctionListProductComponent } from './Milestone2/auction-listing/auction-listing.component';
+import { HomepageComponent } from './Milestone2/homepage/homepage.component';
 
 export const routes: Routes = [
   { path: '', component: LandingpageComponent },
@@ -14,6 +14,7 @@ export const routes: Routes = [
   { path:'login',component:LoginComponent },
   { path: 'password-recovery', component:ForgotPasswordComponent },
   { path: 'list-product', component:ListProductComponent },
+  { path: 'home', component:HomepageComponent },
   { path: 'auction-listing', component:AuctionListProductComponent}
 ];
 
