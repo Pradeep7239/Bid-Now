@@ -20,7 +20,7 @@ export class LoginComponent {
 
   onSubmit(loginForm:NgForm) {
     if (loginForm.valid) {
-      this.router.navigate(['/auction-listing']);
+      this.router.navigate(['/Home']);
 
       loginForm.resetForm();
     } else {
