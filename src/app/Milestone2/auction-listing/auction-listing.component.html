@@ -1,0 +1,80 @@
+<div class="container">
+    <h2>Product Management</h2>
+  
+    <form [formGroup]="productForm" (ngSubmit)="onSubmit()">
+      <div>
+        <label for="productName">Product Name</label>
+        <input id="productName" formControlName="productName" type="text" />
+      </div>
+  
+      <div>
+        <label for="minimumPrice">Minimum Price</label>
+        <input id="minimumPrice" formControlName="minimumPrice" type="number" />
+      </div>
+  
+      <div>
+        <label for="productCategory">Category</label>
+        <select id="productCategory" formControlName="productCategory">
+          <option *ngFor="let category of categories" [value]="category">{{ category }}</option>
+        </select>
+      </div>
+  
+      <div>
+        <label for="sessionDate">Session Date</label>
+        <input id="sessionDate" formControlName="sessionDate" type="date" />
+      </div>
+  
+      <div>
+        <label for="sessionTime">Session Time</label>
+        <select id="sessionTime" formControlName="sessionTime">
+          <option *ngFor="let time of sessionTimes" [value]="time">{{ time }}</option>
+        </select>
+      </div>
+  
+      <div>
+        <label for="productImage">Product Image</label>
+        <input id="productImage" type="file" (change)="onImageUpload($event)" />
+      </div>
+  
+      <div class="form-buttons">
+        <button type="submit">{{ editMode ? 'Update' : 'Add' }} Product</button>
+        <button type="button" (click)="onCancel()">Cancel</button>
+      </div>
+    </form>
+  
+    <div *ngIf="products.length > 0">
+      <h3>Product List</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Category</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Image</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let product of products; let i = index">
+            <td>{{ i + 1 }}</td>
+            <td>{{ product.productName }}</td>
+            <td>{{ product.minimumPrice }}</td>
+            <td>{{ product.productCategory }}</td>
+            <td>{{ product.sessionDate }}</td>
+            <td>{{ product.sessionTime }}</td>
+            <td>
+              <img *ngIf="product.productImage" [src]="product.productImage" alt="Product" class="product-image" />
+            </td>
+            <td>
+              <button (click)="onEdit(i)">Edit</button>
+              <button (click)="onDelete(i)">Delete</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  
