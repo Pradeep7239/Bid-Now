@@ -5,12 +5,14 @@ import { LandingpageComponent } from './Milestone1/landingpage/landingpage.compo
 import { RegisterpageComponent } from './Milestone1/registerpage/registerpage.component';
 import { LoginComponent } from './Milestone1/login/login.component';
 import { ForgotPasswordComponent } from './Milestone1/forgotpassword/forgotpassword.component';
+import { ListProductComponent } from './Milestone2/list-product/list-product.component';
 
 export const routes: Routes = [
   { path: '', component: LandingpageComponent },
   { path: 'register', component: RegisterpageComponent },
-  {path:'login',component:LoginComponent},
-  {path: 'password-recovery', component:ForgotPasswordComponent}
+  { path:'login',component:LoginComponent },
+  { path: 'password-recovery', component:ForgotPasswordComponent },
+  { path: 'list-product', component:ListProductComponent }
 ];
 
 @NgModule({
