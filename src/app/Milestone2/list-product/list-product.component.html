@@ -5,7 +5,8 @@
 
       <div class="image-upload">
       <label for="productImage">Upload Product Image</label>
-      <input type="file" id="productImage"  />
+      <input type="file" (change)="onImageUpload($event)" id="productImage"  />
+
     </div>
 
     <div class="fields">
