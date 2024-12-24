@@ -1,5 +1,5 @@
-import { RouterModule , Routes } from '@angular/router';
-import {NgModule} from '@angular/core';
+import { RouterModule, Routes } from '@angular/router';
+import { NgModule } from '@angular/core';
 import { LandingpageComponent } from './Milestone1/landingpage/landingpage.component';
 import { RegisterpageComponent } from './Milestone1/registerpage/registerpage.component';
 import { LoginComponent } from './Milestone1/login/login.component';
@@ -12,16 +12,16 @@ import { ListingPreviewComponent } from './Milestone2/listing-preview/listing-pr
 export const routes: Routes = [
   { path: '', component: LandingpageComponent },
   { path: 'register', component: RegisterpageComponent },
-  { path:'login',component:LoginComponent },
-  { path: 'password-recovery', component:ForgotPasswordComponent },
-  { path: 'list-product', component:ListProductComponent },
+  { path: 'login', component: LoginComponent },
+  { path: 'password-recovery', component: ForgotPasswordComponent },
+  { path: 'list-product', component: ListProductComponent }, // ListProduct route
   { path: 'home', component: HomepageComponent },
-  {path:'product-preview',component:ListingPreviewComponent},
-  { path:'auction-listing', component:AuctionListProductComponent}
+  { path: 'product-preview', component: ListingPreviewComponent }, // ListingPreview route
+  { path: 'auction-listing', component: AuctionListProductComponent }
 ];
 
 @NgModule({
-  imports:[RouterModule.forRoot(routes)],
-  exports:[RouterModule],
+  imports: [RouterModule.forRoot(routes)],
+  exports: [RouterModule],
 })
-export class AppRoutingModule{ }
+export class AppRoutingModule {}

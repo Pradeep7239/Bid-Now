@@ -1,45 +1,54 @@
-<div class="container">
+<div class="product-form-container">
   <h2>Add a Product</h2>
   <form [formGroup]="productForm" (ngSubmit)="onSubmit()">
-    <div class="content">
-
+    <div class="form-row">
+      <!-- Image Upload Section -->
       <div class="image-upload">
-      <label for="productImage">Upload Product Image</label>
-      <input type="file" (change)="onImageUpload($event)" id="productImage"  />
+        <label for="productImage">Upload Product Image</label>
+        <input id="productImage" type="file" (change)="onImageUpload($event)" />
+        <div *ngIf="imagePreview" class="image-preview">
+          <img [src]="imagePreview" alt="Product Image Preview" />
+        </div>
+      </div>
 
+      <!-- Form Inputs -->
+      <div class="form-inputs">
+        <div class="form-group">
+          <label for="productName">Product Name</label>
+          <input id="productName" formControlName="productName" type="text" placeholder="Enter product name" required />
+        </div>
+
+        <div class="form-group">
+          <label for="minimumPrice">Minimum Price</label>
+          <input id="minimumPrice" formControlName="minimumPrice" type="number" placeholder="Enter minimum price" required />
+        </div>
+
+        <div class="form-group">
+          <label for="productCategory">Product Category</label>
+          <select id="productCategory" formControlName="productCategory" required>
+            <option value="" disabled selected>Select a Category</option>
+            <option *ngFor="let category of categories" [value]="category">{{ category }}</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="sessionDate">Session Date</label>
+          <input id="sessionDate" formControlName="sessionDate" type="date" required />
+        </div>
+
+        <div class="form-group">
+          <label for="sessionTime">Session Time</label>
+          <select id="sessionTime" formControlName="sessionTime" required>
+            <option value="" disabled selected>Select a Time</option>
+            <option *ngFor="let time of sessionTimes" [value]="time">{{ time }}</option>
+          </select>
+        </div>
+      </div>
     </div>
 
-    <div class="fields">
-      <div class="form-fields">
-      <label for="productName">Product Name</label>
-      <input type="text" id="productName" formControlName="productName" />
-
-      <label for="minimumPrice">Minimum Price</label>
-      <input type="number" id="minimumPrice" formControlName="minimumPrice" />
-
-      <label for="productCategory">Product Category</label>
-      <select id="productCategory" formControlName="productCategory">
-        <option value="" disabled>Select a Category</option>
-        <option *ngFor="let category of categories" [value]="category">{{ category }}</option>
-      </select>
-
-      <label for="sessionDate">Session Date</label>
-      <input type="date" id="sessionDate" formControlName="sessionDate" />
-
-      <label for="sessionTime">Session Time</label>
-      <select id="sessionTime" formControlName="sessionTime">
-        <option value="" disabled>Select a Time</option>
-        <option *ngFor="let time of sessionTimes" [value]="time">{{ time }}</option>
-      </select>
-    </div>
     <div class="form-actions">
-      <button type="submit" [disabled]="productForm.invalid" class="submit-btn">Submit</button>
+      <button type="submit" [disabled]="!productForm.valid" class="submit-btn">Submit</button>
       <button type="button" (click)="onCancel()" class="cancel-btn">Cancel</button>
     </div>
-    </div>
-    
-    </div>
-    
-    
   </form>
 </div>
