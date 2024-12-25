@@ -1,59 +1,57 @@
+import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
+import {
+  FormBuilder,
+  FormGroup,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
+import { AuthService } from '../../auth.service';
 
 @Component({
-  selector: 'app-registerpage',
+  selector: 'app-register',
   standalone: true,
+  imports: [ReactiveFormsModule, CommonModule, RouterModule],
   templateUrl: './registerpage.component.html',
   styleUrls: ['./registerpage.component.css'],
-  imports: [CommonModule, ReactiveFormsModule],
 })
-export class RegisterpageComponent implements OnInit {
-  constructor(private router:Router) {}
+export class RegisterpageComponent {
+  registerForm: FormGroup;
+  click: any;
 
-  ngOnInit(): void {}
+  constructor(private fb: FormBuilder, private router: Router, private authService: AuthService) {
+    this.registerForm = this.fb.group(
+      {
+        name: ['', [Validators.required, Validators.minLength(3)]],
+        email: ['', [Validators.required, Validators.email]],
+        password: ['', [Validators.required, Validators.minLength(6)]],
+        confirmPassword: ['', [Validators.required]],
+      },
+      { validator: this.passwordMatchValidator }
+    );
+  }
 
-  registerForm = new FormGroup({
-    name: new FormControl('', [Validators.required]),
-    username: new FormControl('', [Validators.required]),
-    email: new FormControl('', [Validators.required, Validators.email]),
-    password: new FormControl('', [
-      Validators.required,
-      Validators.minLength(8),
-      Validators.pattern(
-        '^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[!@#$%^&])[A-Za-z\\d!@#$%^&]{8,}$'
-      ),
-    ]),
-    
-    signup: new FormControl('', [Validators.required]),
-  });
+  passwordMatchValidator(form: FormGroup) {
+    return form.get('password')?.value === form.get('confirmPassword')?.value
+      ? null
+      : { mismatch: true };
+  }
 
-  registerSubmited() {
+  onSubmit(): void {
     if (this.registerForm.valid) {
-      this.router.navigate(['/home']);
-      this.registerForm.reset(); // Reset the form after successful submission
+      const { email, name, password, role } = this.registerForm.value; 
+
+      this.authService.register(email, name, password, role).subscribe({
+        next: () => {
+          console.log('User registered successfully!');
+        },
+        error: (error) => {
+          console.error('Registration failed', error);
+        }
+      });
+    } else {
+      console.log('Form is invalid!');
     }
-  }
-
-  get Name(): FormControl {
-    return this.registerForm.get('name') as FormControl;
-  }
-
-  get Username(): FormControl {
-    return this.registerForm.get('username') as FormControl;
-  }
-
-  get Email(): FormControl {
-    return this.registerForm.get('email') as FormControl;
-  }
-
-  get Password(): FormControl {
-    return this.registerForm.get('password') as FormControl;
-  }
-
-  get SignUp(): FormControl {
-    return this.registerForm.get('signup') as FormControl;
   }
 }

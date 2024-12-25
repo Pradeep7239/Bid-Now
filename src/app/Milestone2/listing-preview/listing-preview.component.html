@@ -1,16 +1,11 @@
-<!-- listing-preview.component.html -->
-
+<h2>Listing Preview</h2>
 <div>
-  <h1>Listing Preview</h1>
-  <div class="image-container">
-    <span>Product Image</span>
-    <img [src]="productImage" alt="Product Image" />
-  </div>
-  <p>Product Name: {{ productName }}</p>
-  <p>Minimum Price: {{ minimumPrice }}</p>
-  <p>Product Category: {{ productCategory }}</p>
-  <p>Session Date: {{ sessionDate }}</p>
-  <p>Session Time: {{ sessionTime }}</p>
-  <button (click)="onEdit()">Edit Product</button>
-  <button (click)="onSubmit()">Submit</button>
+  <span>Product Image</span>
+  <img [src]="listingData?.productImage" alt="Product Image" />
 </div>
+<p>Product Name: {{ listingData?.productName }}</p>
+<p>Minimum Price: {{ listingData?.minimumPrice }}</p>
+<p>Product Category: {{ listingData?.productCategory }}</p>
+<p>Session Date: {{ listingData?.sessionDate }}</p>
+<p>Session Time: {{ listingData?.sessionTime }}</p>
+<button (click)="closePreview()">Close</button>

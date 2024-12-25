@@ -1,28 +1,31 @@
-# BidNow
+# BidNow: Real Time Auction Experience
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 18.2.4.
+## Milestone-1 Overview
 
-## Development server
+This milestone focuses on creating user-friendly UIs for the Registration, Login, and Password Recovery Pages. Form validation for format and length ensures that the submit buttons are only enabled when the input is correct. Upon successful submission, the user is redirected accordingly.
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+### 1. Landing Page
+The landing page features the application name and a "Get Started" button. Clicking this button redirects the user to the registration page.
 
-## Code scaffolding
+### 2. Registration Page
+This page contains the following input fields:
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+- Name
+- Email
+- Password
+- Confirm Password
 
-## Build
+Users can choose to register as either a buyer or seller. If they already have an account, they can click the login link to be redirected to the login page.
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+### 3. Login Page
+This page contains two input fields:
 
-## Running unit tests
+- Email
+- Password
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+A "Forgot Password?" link allows users to recover their password. Additionally, there is a link to the registration page for new users.
 
-## Running end-to-end tests
+Admin credentials are stored within the application and do not require prior registration.
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
-
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
-
+### 4. Forgot Password
+The password recovery page has a single email input field. Upon clicking the "Send Reset Link" button, a prompt informs the user that a reset link has been sent to their email.
