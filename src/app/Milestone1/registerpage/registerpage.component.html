@@ -36,6 +36,9 @@
         <input type="radio" id="Bidder" formControlName="role" value="Bidder" />
         <label for="Bidder">&nbsp;Bidder</label>
       </p>
+      <div *ngIf="registerForm.get('role')?.invalid && registerForm.get('role')?.touched" class="error">
+        <small>*Please select a role</small>
+      </div>
     </div>
 
     <button [disabled]="registerForm.invalid" type="submit">Sign up</button>

@@ -1,12 +1,7 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
-import {
-  FormBuilder,
-  FormGroup,
-  ReactiveFormsModule,
-  Validators,
-} from '@angular/forms';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AuthService } from '../../auth.service';
 
 @Component({
@@ -18,7 +13,6 @@ import { AuthService } from '../../auth.service';
 })
 export class RegisterpageComponent {
   registerForm: FormGroup;
-  click: any;
 
   constructor(private fb: FormBuilder, private router: Router, private authService: AuthService) {
     this.registerForm = this.fb.group(
@@ -27,8 +21,9 @@ export class RegisterpageComponent {
         email: ['', [Validators.required, Validators.email]],
         password: ['', [Validators.required, Validators.minLength(6)]],
         confirmPassword: ['', [Validators.required]],
+        role: ['', Validators.required],
       },
-      { validator: this.passwordMatchValidator }
+      { validators: this.passwordMatchValidator }
     );
   }
 
@@ -40,7 +35,7 @@ export class RegisterpageComponent {
 
   onSubmit(): void {
     if (this.registerForm.valid) {
-      const { email, name, password, role } = this.registerForm.value; 
+      const { email, name, password, role } = this.registerForm.value;
 
       this.authService.register(email, name, password, role).subscribe({
         next: () => {
@@ -48,7 +43,7 @@ export class RegisterpageComponent {
         },
         error: (error) => {
           console.error('Registration failed', error);
-        }
+        },
       });
     } else {
       console.log('Form is invalid!');
