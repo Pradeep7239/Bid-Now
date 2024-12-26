@@ -1,7 +1,7 @@
-import { Firestore, doc, setDoc } from '@angular/fire/firestore';
+import { Firestore, doc, getDoc, setDoc } from '@angular/fire/firestore';
 import { inject, Injectable } from '@angular/core';
 import { Auth, createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile, User } from '@angular/fire/auth';
-import { catchError, from, map, Observable } from 'rxjs';
+import { catchError, from, map, Observable, switchMap } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
@@ -37,28 +37,59 @@ export class AuthService {
     );
   }
 
-  login(email: string, password: string): Observable<any> {
-    return new Observable((observer) => {
-      signInWithEmailAndPassword(this.firebaseAuth, email, password)
-        .then((userCredential) => {
-          observer.next(userCredential.user);
-          observer.complete();
-        })
-        .catch((error) => {
-          observer.error(error);
-        });
-    });
+  login(email: string, password: string): Observable<{ email: string; username: string; role: string } | null> {
+    return from(signInWithEmailAndPassword(this.firebaseAuth, email, password)).pipe(
+      switchMap((userCredential) => {
+        const user = userCredential.user;
+        const userRef = doc(this.firestore, `users/${user.uid}`);
+        return from(getDoc(userRef)).pipe(
+          map((docSnapshot) => {
+            if (docSnapshot.exists()) {
+              const userData = docSnapshot.data() as { role: string };
+              return {
+                email: user.email || '',
+                username: user.displayName || '',
+                role: userData.role,
+              };
+            }
+            return null;
+          })
+        );
+      }),
+      catchError((error) => {
+        console.error('Login Error:', error);
+        throw error;
+      })
+    );
   }
+  
 
-  getCurrentUser(): Observable<User | null> {
+  getCurrentUser(): Observable<{ email: string; username: string; role: string } | null> {
     return new Observable((observer) => {
       const user = this.firebaseAuth.currentUser;
       if (user) {
-        observer.next(user);
+        const userRef = doc(this.firestore, `users/${user.uid}`);
+        getDoc(userRef)
+          .then((docSnapshot) => {
+            if (docSnapshot.exists()) {
+              const userData = docSnapshot.data() as { role: string };
+              observer.next({
+                email: user.email || '',
+                username: user.displayName || '',
+                role: userData.role,
+              });
+            } else {
+              observer.next(null);
+            }
+            observer.complete();
+          })
+          .catch((error) => {
+            observer.error(error);
+          });
       } else {
         observer.next(null);
+        observer.complete();
       }
-      observer.complete();
     });
   }
 }

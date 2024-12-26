@@ -36,10 +36,15 @@ export class RegisterpageComponent {
   onSubmit(): void {
     if (this.registerForm.valid) {
       const { email, name, password, role } = this.registerForm.value;
-
+  
       this.authService.register(email, name, password, role).subscribe({
         next: () => {
           console.log('User registered successfully!');
+          if (role === 'Auctioneer') {
+            this.router.navigate(['/auctioneer-dashboard']);
+          } else {
+            this.router.navigate(['/home']);
+          }
         },
         error: (error) => {
           console.error('Registration failed', error);

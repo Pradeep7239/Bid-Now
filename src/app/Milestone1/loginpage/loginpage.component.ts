@@ -24,16 +24,28 @@ export class LoginpageComponent {
   onSubmit(): void {
     if (this.loginForm.valid) {
       const { email, password } = this.loginForm.value;
+  
       this.authService.login(email, password).subscribe({
-        next: () => {
-          console.log('Login successful!');
+        next: (user) => {
+          if (user) {
+            console.log('Login successful!');
+            if (user.role === 'Auctioneer') {
+              this.router.navigate(['/auctioneer-dashboard']);
+            } else {
+              this.router.navigate(['/home']);
+            }
+          } else {
+            console.error('Login failed: User is null.');
+            alert('Login failed! Please try again.');
+          }
         },
         error: (err) => {
           console.error('Login failed:', err);
           alert('Login failed! Please check your credentials.');
-        }
+        },
       });
     } else {
       console.log('Form is invalid!');
-    }}
-}
+    }
+  }
+}  
