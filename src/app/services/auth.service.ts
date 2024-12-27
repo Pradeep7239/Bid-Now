@@ -1,6 +1,6 @@
 import { Firestore, doc, getDoc, setDoc } from '@angular/fire/firestore';
 import { inject, Injectable } from '@angular/core';
-import { Auth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, updateProfile } from '@angular/fire/auth';
+import { Auth, createUserWithEmailAndPassword, sendPasswordResetEmail, signInWithEmailAndPassword, signOut, updateProfile } from '@angular/fire/auth';
 import { catchError, from, map, Observable, switchMap } from 'rxjs';
 
 @Injectable({
@@ -98,6 +98,15 @@ export class AuthService {
       map(() => {}),
       catchError((error) => {
         console.error('Logout Error:', error);
+        throw error;
+      })
+    );
+  }
+
+  sendPasswordResetEmail(email: string): Observable<void> {
+    return from(sendPasswordResetEmail(this.firebaseAuth, email)).pipe(
+      catchError((error) => {
+        console.error('Error sending password reset email:', error);
         throw error;
       })
     );
