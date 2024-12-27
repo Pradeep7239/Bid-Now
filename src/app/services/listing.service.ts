@@ -1,6 +1,5 @@
-import { Firestore, collection, addDoc, Timestamp, getDocs } from '@angular/fire/firestore';
+import { Firestore, collection, addDoc, query, where, getDocs, Timestamp } from '@angular/fire/firestore';
 import { inject, Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
@@ -29,18 +28,28 @@ export class ListingService {
       createdAt: Timestamp.now(),
     });
   }
+
+  getAllListings(): Promise<any[]> {
+    const listingsRef = collection(this.firestore, 'listings');
+    return getDocs(listingsRef).then((querySnapshot) => {
+      const listings: any[] = [];
+      querySnapshot.forEach((doc) => {
+        listings.push({ id: doc.id, ...doc.data() });
+      });
+      return listings;
+    });
+  }
   
 
-  getAllListings(): Observable<any[]> {
+  getListingsByAuctioneer(email: string): Promise<any[]> {
     const listingsRef = collection(this.firestore, 'listings');
-    return new Observable((observer) => {
-      getDocs(listingsRef).then((querySnapshot) => {
-        const listings = querySnapshot.docs.map((doc) => doc.data());
-        observer.next(listings);
-        observer.complete();
-      }).catch((error) => {
-        observer.error(error);
+    const q = query(listingsRef, where('auctioneerId', '==', email));
+    return getDocs(q).then((querySnapshot) => {
+      const listings: any[] = [];
+      querySnapshot.forEach((doc) => {
+        listings.push({ id: doc.id, ...doc.data() });
       });
+      return listings;
     });
   }
 }

@@ -23,7 +23,7 @@ export class AuthService {
           displayName: username,
         }).then(() => {
           const userRef = doc(this.firestore, `users/${userCredential.user.uid}`);
-          return setDoc(userRef, { email, role });
+          return setDoc(userRef, { username, email, role });
         });
       }
     );

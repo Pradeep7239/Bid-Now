@@ -75,7 +75,7 @@ header {
   font-family: "DM Serif Text", serif;
 }
 
-.add-listing-button{
+.details-button{
   padding: 10px;
   margin-bottom: 20px;
   border-radius: 4px;
@@ -83,7 +83,7 @@ header {
   background-color: rgb(246, 222, 3);
 }
 
-.add-listing-button:hover{
+.add-listing-button:hover, .details-button:hover{
   background-color: rgb(236, 210, 0);
 }
 
@@ -118,6 +118,28 @@ main{
   align-items: center;
 }
 
+.search-container{
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.search{
+  padding: 10px;
+  margin: 5px 0;
+  font-size: 16px;
+  border: none;
+  background-color: rgba(222, 222, 222, 0.401);
+  border-radius: 4px;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.search-container input{
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
 .product-grid {
   display: flex;
   flex-wrap: wrap;
@@ -125,17 +147,28 @@ main{
   gap: 10px;
 }
 
+.add-listing-button, .product-card {
+  padding: 15px;
+  border-radius: 8px;
+}
+
 .product-card {
+  height: 324px;
+  width: 200px;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
   align-items: center;
-  width: 200px;
-  padding: 15px;
   border: 1px solid #ccc;
-  border-radius: 8px;
   background: #f9f9f9;
 }
+
+.add-listing-button{
+  height: 355px;
+  width: 233px;
+  background-color: rgb(246, 222, 3);
+}
+
 
 .product-card img{
   height: 200px;

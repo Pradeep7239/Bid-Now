@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { ListProductComponent } from '../list-product/list-product.component';
 import { PreviewListingComponent } from '../listing-preview/listing-preview.component';
 import { AuthService } from '../../../services/auth.service';
@@ -11,133 +12,18 @@ import { ListingService } from '../../../services/listing.service';
   standalone: true,
   templateUrl: './auctioneerdashboard.component.html',
   styleUrls: ['./auctioneerdashboard.component.css'],
-  imports: [CommonModule, ListProductComponent, PreviewListingComponent],
+  imports: [CommonModule, FormsModule, ListProductComponent, PreviewListingComponent],
 })
 export class AuctioneerdashboardComponent implements OnInit {
   isAddListingModalOpen = false;
   isPreviewListingModalOpen = false;
   previewData: any = null;
-
+  searchQuery: string = '';
   username: string = '';
   email: string = '';
   role: string = '';
-
-  allProducts = [
-    {
-      name: 'Mona Lisa Miniature',
-      category: 'art-handirafts',
-      price: 6500,
-      image:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg/1200px-Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg',
-    },
-    {
-      name: 'HP Pavilion x360',
-      category: 'electronics',
-      price: 10500,
-      image:
-        'https://computechstore.in/wp-content/uploads/2022/12/HP-Pavilion-x360-Convertible-14-dy0208TU-7.jpg',
-    },
-    {
-      name: 'Antique Dresser',
-      category: 'furniture',
-      price: 5000,
-      image:
-        'https://i.pinimg.com/736x/78/c2/67/78c267b9e3b62f3f2b0b584be6b3ec6c.jpg',
-    },
-    {
-      name: 'Celtic Medieval Dress',
-      category: 'fashion',
-      price: 12500,
-      image:
-        'https://i.pinimg.com/736x/9b/60/11/9b60119879ba4c1a27efb44dacae07c9.jpg',
-    },
-    {
-      name: 'Mona Lisa Miniature',
-      category: 'art-handirafts',
-      price: 6500,
-      image:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg/1200px-Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg',
-    },
-    {
-      name: 'HP Pavilion x360',
-      category: 'electronics',
-      price: 10500,
-      image:
-        'https://computechstore.in/wp-content/uploads/2022/12/HP-Pavilion-x360-Convertible-14-dy0208TU-7.jpg',
-    },
-    {
-      name: 'Antique Dresser',
-      category: 'furniture',
-      price: 5000,
-      image:
-        'https://i.pinimg.com/736x/78/c2/67/78c267b9e3b62f3f2b0b584be6b3ec6c.jpg',
-    },
-    {
-      name: 'Celtic Medieval Dress',
-      category: 'fashion',
-      price: 12500,
-      image:
-        'https://i.pinimg.com/736x/9b/60/11/9b60119879ba4c1a27efb44dacae07c9.jpg',
-    },
-    {
-      name: 'Mona Lisa Miniature',
-      category: 'art-handirafts',
-      price: 6500,
-      image:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg/1200px-Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg',
-    },
-    {
-      name: 'HP Pavilion x360',
-      category: 'electronics',
-      price: 10500,
-      image:
-        'https://computechstore.in/wp-content/uploads/2022/12/HP-Pavilion-x360-Convertible-14-dy0208TU-7.jpg',
-    },
-    {
-      name: 'Antique Dresser',
-      category: 'furniture',
-      price: 5000,
-      image:
-        'https://i.pinimg.com/736x/78/c2/67/78c267b9e3b62f3f2b0b584be6b3ec6c.jpg',
-    },
-    {
-      name: 'Celtic Medieval Dress',
-      category: 'fashion',
-      price: 12500,
-      image:
-        'https://i.pinimg.com/736x/9b/60/11/9b60119879ba4c1a27efb44dacae07c9.jpg',
-    },
-    {
-      name: 'Mona Lisa Miniature',
-      category: 'art-handirafts',
-      price: 6500,
-      image:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg/1200px-Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg',
-    },
-    {
-      name: 'HP Pavilion x360',
-      category: 'electronics',
-      price: 10500,
-      image:
-        'https://computechstore.in/wp-content/uploads/2022/12/HP-Pavilion-x360-Convertible-14-dy0208TU-7.jpg',
-    },
-    {
-      name: 'Antique Dresser',
-      category: 'furniture',
-      price: 5000,
-      image:
-        'https://i.pinimg.com/736x/78/c2/67/78c267b9e3b62f3f2b0b584be6b3ec6c.jpg',
-    },
-    {
-      name: 'Celtic Medieval Dress',
-      category: 'fashion',
-      price: 12500,
-      image:
-        'https://i.pinimg.com/736x/9b/60/11/9b60119879ba4c1a27efb44dacae07c9.jpg',
-    },
-  ];
-
-  products = [...this.allProducts];
+  allProducts: any[] = [];
+  products: any[] = [];
 
   constructor(
     private router: Router,
@@ -151,6 +37,18 @@ export class AuctioneerdashboardComponent implements OnInit {
         this.username = user.username || 'User';
         this.email = user.email || 'No Email';
         this.role = user.role || 'No Role';
+  
+        if (this.role === 'Auctioneer') {
+          this.listingService.getListingsByAuctioneer(this.email).then((listings) => {
+            this.allProducts = listings;
+            this.products = [...this.allProducts];
+          }).catch((error) => {
+            console.error('Error fetching auctioneer listings:', error);
+          });
+        } else {
+          console.error('User is not an auctioneer.');
+          this.router.navigate(['/']);
+        }
       } else {
         console.error('User not logged in or user data is unavailable.');
         this.router.navigate(['/login']);
@@ -214,6 +112,13 @@ export class AuctioneerdashboardComponent implements OnInit {
         console.error('No auctioneer logged in or role mismatch');
       }
     });
+  }
+
+  searchProducts() {
+    if (!this.searchQuery.trim()) return this.products;
+    return this.products.filter((product) =>
+      product.name.toLowerCase().includes(this.searchQuery.toLowerCase())
+    );
   }
 
   submitListing(listingData: any) {
