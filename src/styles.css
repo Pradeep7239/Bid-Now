@@ -1,25 +1,35 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Text:ital@0;1&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=DM+Serif+Text:ital@0;1&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap");
 
 :root {
-  --primary: #32cd32;
-  --accent: #28a745;
+  --primary: #3d1e0f;
+  --accent: #2a150a;
 }
 
-*{
+* {
   font-family: "Lato", sans-serif;
   margin: 0;
 }
 
-.bidnow{
-  color: black;
+.bidnow {
+  color: white;
   letter-spacing: 0.03cm;
 }
 
-.bidnow:hover{
-  color: black;
+.bidnow:hover {
+  color: white;
+}
+
+.auction {
+  background-image: url("https://images.pexels.com/photos/5668473/pexels-photo-5668473.jpeg");
+  background-size: cover;
+  background-repeat: no-repeat;
+  height: 100vh;
+  color: white;
 }
 
 .container {
+  background-color: rgba(185, 185, 185, 0.341);
+  border-radius: 10px;
   position: absolute;
   top: 50%;
   left: 50%;
@@ -28,7 +38,7 @@
   width: 100%;
   max-width: 400px;
   margin: 0 auto;
-  padding: 20px;
+  padding: 30px 20px;
 }
 
 input {
@@ -53,7 +63,9 @@ h2 {
   margin-bottom: 20px;
 }
 
-h1, h2, .bidnow{
+h1,
+h2,
+.bidnow {
   font-family: "DM Serif Text", serif;
 }
 
@@ -90,6 +102,6 @@ a:hover {
   color: var(--accent);
 }
 
-.error{
+.error {
   color: rgb(198, 0, 0);
 }

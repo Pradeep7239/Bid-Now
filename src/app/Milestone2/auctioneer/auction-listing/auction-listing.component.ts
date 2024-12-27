@@ -4,7 +4,7 @@ import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule } from '@angular/forms';
 
 @Component({
-  selector: 'app-list-product',
+  selector: 'app-auction-listing',
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './auction-listing.component.html',

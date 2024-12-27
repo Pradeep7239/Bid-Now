@@ -92,6 +92,10 @@ form{
   max-width: 750px;
 }
 
+button.submit-btn{
+  background-color: #32cd32;
+}
+
 button.submit-btn:hover {
   background-color: #28a745;
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);

@@ -1,5 +1,5 @@
 header {
-  background-image: url('https://t3.ftcdn.net/jpg/02/53/28/62/360_F_253286257_1U5yEsbukrIQcZ3eR1KcdYMI9jfwkw3c.jpg');
+  background-image: url('https://image.invaluable.com/static/category/66MNH3RVXU.png');
   background-size: cover;
   background-repeat: no-repeat;
   display: flex;
@@ -58,6 +58,10 @@ header {
   padding: 0;
   outline: none;
   background-color: transparent;
+}
+
+.active {
+  color: rgb(246, 222, 3);
 }
 
 .user-info {

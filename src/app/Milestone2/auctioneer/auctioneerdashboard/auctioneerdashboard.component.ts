@@ -22,7 +22,7 @@ export class AuctioneerdashboardComponent implements OnInit {
   email: string = '';
   role: string = '';
 
-  products = [
+  allProducts = [
     {
       name: 'Mona Lisa Miniature',
       category: 'art-handirafts',
@@ -137,6 +137,8 @@ export class AuctioneerdashboardComponent implements OnInit {
     },
   ];
 
+  products = [...this.allProducts];
+
   constructor(
     private router: Router,
     private authService: AuthService,
@@ -160,16 +162,15 @@ export class AuctioneerdashboardComponent implements OnInit {
 
   filterProducts(category: string) {
     this.activeCategory = category;
-    if (category !== 'all') {
-      this.products = this.products.filter(
+    if (category === 'all') {
+      this.products = [...this.allProducts];
+    } else {
+      this.products = this.allProducts.filter(
         (product) => product.category.toLowerCase() === category.toLowerCase()
       );
-    } else {
-      this.products = [...this.products];
     }
-    console.log(`Filtering by category: ${category}`);
-    console.log(this.products);
-  }
+  }  
+  
 
   openAddListingModal() {
     this.isAddListingModalOpen = true;

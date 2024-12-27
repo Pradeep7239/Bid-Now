@@ -7,12 +7,11 @@
       <p>Real-Time Auction Experience</p>
     </div>
     <div class="navigation">
-      <button (click)="filterProducts('all')">Home</button>
-      <button (click)="filterProducts('electronics')">Electronics</button>
-      <button (click)="filterProducts('fashion')">Fashion</button>
-      <button (click)="filterProducts('books')">Books</button>
-      <button (click)="filterProducts('art-handirafts')">Art & Handirafts</button>
-      <button (click)="filterProducts('furniture')">Furniture</button>
+      <button [class.active]="activeCategory === 'all'" (click)="filterProducts('all')">Home</button>
+      <button [class.active]="activeCategory === 'electronics'" (click)="filterProducts('electronics')">Electronics</button>
+      <button [class.active]="activeCategory === 'fashion'" (click)="filterProducts('fashion')">Fashion</button>
+      <button [class.active]="activeCategory === 'books'" (click)="filterProducts('books')">Books</button>
+      <button [class.active]="activeCategory === 'art-handirafts'" (click)="filterProducts('art-handirafts')">Art & Handirafts</button>
       <button (click)="logout()">Logout</button>
     </div>
   </div>
@@ -62,7 +61,8 @@
         <p>Price: ₹{{ product.price }}</p>
       </div>
       <div class="buttons">
-        <button mat-button>View Details</button>
+        <button>View Details</button>
+        <button>Participate</button>
       </div>
     </div>
   </div>
