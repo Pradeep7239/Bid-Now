@@ -8,4 +8,7 @@
 <p>Product Category: {{ listingData?.productCategory }}</p>
 <p>Session Date: {{ listingData?.sessionDate }}</p>
 <p>Session Time: {{ listingData?.sessionTime }}</p>
-<button (click)="closePreview()">Close</button>
+<div class="buttons">
+  <button (click)="confirmPreview()">Confirm</button>
+  <button (click)="closePreview()">Cancel</button>
+</div>

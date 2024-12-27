@@ -1,6 +1,6 @@
 import { Firestore, doc, getDoc, setDoc } from '@angular/fire/firestore';
 import { inject, Injectable } from '@angular/core';
-import { Auth, createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile, User } from '@angular/fire/auth';
+import { Auth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, updateProfile } from '@angular/fire/auth';
 import { catchError, from, map, Observable, switchMap } from 'rxjs';
 
 @Injectable({
@@ -23,7 +23,7 @@ export class AuthService {
           displayName: username,
         }).then(() => {
           const userRef = doc(this.firestore, `users/${userCredential.user.uid}`);
-          return setDoc(userRef, { role });
+          return setDoc(userRef, { email, role });
         });
       }
     );
@@ -91,5 +91,15 @@ export class AuthService {
         observer.complete();
       }
     });
+  }
+
+  logout(): Observable<void> {
+    return from(signOut(this.firebaseAuth)).pipe(
+      map(() => {}),
+      catchError((error) => {
+        console.error('Logout Error:', error);
+        throw error;
+      })
+    );
   }
 }

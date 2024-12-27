@@ -15,8 +15,7 @@ export class ListProductComponent {
   @Output() submitListing = new EventEmitter<any>();
 
   productForm: FormGroup;
-  categories = ['Automobiles', 'Electronics', 'Fashion', 'Books', 'Art & Handirafts', 'Furniture', 'Other'];
-  sessionTimes = ['10:00 AM', '12:00 PM', '02:00 PM', '04:00 PM'];
+  categories = ['Electronics', 'Fashion', 'Books', 'Art & Handirafts', 'Furniture'];
   imagePreview: string | ArrayBuffer | null = null;
 
   constructor(private fb: FormBuilder) {

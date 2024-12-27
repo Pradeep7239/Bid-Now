@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Text:ital@0;1&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap');
 
 :root {
   --primary: #32cd32;
@@ -12,6 +12,7 @@
 
 .bidnow{
   color: black;
+  letter-spacing: 0.03cm;
 }
 
 .bidnow:hover{
@@ -45,13 +46,15 @@ input:focus {
 }
 
 h1 {
-  font-size: 24px;
   font-weight: bold;
 }
 
 h2 {
-  font-size: 20px;
   margin-bottom: 20px;
+}
+
+h1, h2, .bidnow{
+  font-family: "DM Serif Text", serif;
 }
 
 form {

@@ -1,0 +1,150 @@
+header {
+  background-image: url('https://t3.ftcdn.net/jpg/02/53/28/62/360_F_253286257_1U5yEsbukrIQcZ3eR1KcdYMI9jfwkw3c.jpg');
+  background-size: cover;
+  background-repeat: no-repeat;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-bottom: 1px solid #ddd;
+  height: 275px;
+}
+
+.overlay{
+  margin: 0;
+  height: 275px;
+  width: 100%;
+  opacity: 0.69;
+  background-color: black;
+  position: absolute;
+  top: 0;
+}
+
+.header-text{
+  margin: 20px;
+  padding: 10px;
+  z-index: 1000;
+  color: white;
+}
+
+.white-text{
+  color: white;
+}
+
+.menu{
+  display: flex;
+  justify-content: space-between;
+}
+
+.brand{
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+}
+
+.navigation{
+  display: flex;
+  justify-content: space-between;
+  height: fit-content;
+}
+
+.navigation a, button{
+  margin: 0 10px;
+  font-size: 16px;
+  font-weight: bold;
+  color: white;
+}
+
+.navigation button{
+  padding: 0;
+  outline: none;
+  background-color: transparent;
+}
+
+.active {
+  color: rgb(246, 222, 3);
+}
+
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.user-info h3{
+  font-size: 100px;
+  font-family: "DM Serif Text", serif;
+}
+
+.add-listing-button{
+  padding: 10px;
+  margin-bottom: 20px;
+  border-radius: 4px;
+  font-size: 16px;
+  background-color: rgb(246, 222, 3);
+}
+
+.add-listing-button:hover{
+  background-color: rgb(236, 210, 0);
+}
+
+.modal-overlay{
+  z-index: 1000;
+  position: fixed;
+  top: 0;
+  left: 30%;
+  width: 100%;
+}
+
+.modal-container{
+  z-index: 1000;
+  position: fixed;
+  background-color: white;
+  margin: 45px;
+  padding: 20px;
+  max-width: 800px;
+  border-radius: 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+main{
+  margin: 20px;
+}
+
+.heading{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.product-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  width: 200px;
+  padding: 15px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background: #f9f9f9;
+}
+
+.product-card img{
+  height: 200px;
+  width: auto;
+}
+
+.buttons button{
+  padding: 10px;
+  margin-top: 20px;
+  border-radius: 4px;
+  font-size: 16px;
+}
