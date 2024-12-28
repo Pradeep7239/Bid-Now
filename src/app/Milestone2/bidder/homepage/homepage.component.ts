@@ -32,21 +32,19 @@ export class HomepageComponent implements OnInit {
 
   ngOnInit() {
     this.authService.getCurrentUser().subscribe((user) => {
-      if (user && user.role === 'Bidder') {
-        this.username = user.username || 'User';
-        this.email = user.email || 'No Email';
-        this.role = user.role || 'No Role';
+      this.username = user?.username || 'User';
+      this.email = user?.email || 'No Email';
+      this.role = user?.role || 'No Role';
   
-        this.listingService
-          .getAllListings()
-          .then((listings) => {
-            this.allProducts = listings;
-            this.products = [...this.allProducts];
-          })
-          .catch((error) => console.error('Error fetching all listings:', error));
-      }
+      this.listingService
+        .getAllListings()
+        .then((listings) => {
+          this.allProducts = listings || [];
+          this.products = [...this.allProducts];
+        })
+        .catch((error) => console.error('Error fetching listings:', error));
     });
-  }  
+  }   
 
 
   activeCategory: string = 'all';
@@ -83,9 +81,9 @@ export class HomepageComponent implements OnInit {
   }
 
   searchProducts() {
-    if (!this.searchQuery.trim()) return this.products;
-    return this.products.filter((product) =>
-      product.name.toLowerCase().includes(this.searchQuery.toLowerCase())
+    const query = this.searchQuery.trim().toLowerCase();
+    this.products = this.allProducts.filter((product) =>
+      product.name.toLowerCase().includes(query)
     );
-  }
+  }  
 }

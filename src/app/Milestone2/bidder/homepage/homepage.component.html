@@ -73,21 +73,29 @@
         [(ngModel)]="searchQuery"
         (input)="searchProducts()"
       />
-    </div>
+    </div>    
   </div>
 
-  <div class="product-grid">
-    <div *ngIf="!products || products.length === 0">
-      <p *ngIf="products === undefined">Loading listings...</p>
-      <p *ngIf="products && products.length === 0">No listings available.</p>
-    </div>
-    <div *ngIf="products && products.length > 0">
-      <div *ngFor="let product of products" class="product-card">
+  <div class="product-grid" *ngIf="products && products.length > 0">
+    
+    <div *ngFor="let product of products" class="product-card">
+      <div class="image">
+        <img [src]="product.image" alt="{{ product.name }}" />
+      </div>
+      <div class="details">
         <h3>{{ product.name }}</h3>
-        <p>Category: {{ product.category }}</p>
-        <p>Minimum Price: {{ product.minimumprice }}</p>
+        <p>Starting Price: ₹{{ product.minimumprice }}</p>
         <p>Auctioneer: {{ product.auctioneerId }}</p>
+      </div>
+      <div class="buttons">
+        <button class="details-button">Details</button>
+        <button class="participate">Participate</button>
       </div>
     </div>
   </div>
+  
+  <div *ngIf="products && products.length === 0" class="no-listings-message">
+    <p>No listings yet in this category.</p>
+  </div>
+  
 </main>

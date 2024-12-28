@@ -1,5 +1,5 @@
 header {
-  background-image: url('https://image.invaluable.com/static/category/66MNH3RVXU.png');
+  background-image: url("https://image.invaluable.com/static/category/66MNH3RVXU.png");
   background-size: cover;
   background-repeat: no-repeat;
   display: flex;
@@ -9,7 +9,7 @@ header {
   height: 275px;
 }
 
-.overlay{
+.overlay {
   margin: 0;
   height: 275px;
   width: 100%;
@@ -19,42 +19,43 @@ header {
   top: 0;
 }
 
-.header-text{
+.header-text {
   margin: 20px;
   padding: 10px;
   z-index: 1000;
   color: white;
 }
 
-.white-text{
+.white-text {
   color: white;
 }
 
-.menu{
+.menu {
   display: flex;
   justify-content: space-between;
 }
 
-.brand{
+.brand {
   display: flex;
   flex-direction: column;
   justify-content: start;
 }
 
-.navigation{
+.navigation {
   display: flex;
   justify-content: space-between;
   height: fit-content;
 }
 
-.navigation a, button{
+.navigation a,
+button {
   margin: 0 10px;
   font-size: 16px;
   font-weight: bold;
   color: white;
 }
 
-.navigation button{
+.navigation button {
   padding: 0;
   outline: none;
   background-color: transparent;
@@ -69,12 +70,12 @@ header {
   flex-direction: column;
 }
 
-.user-info h3{
+.user-info h3 {
   font-size: 100px;
   font-family: "DM Serif Text", serif;
 }
 
-.add-listing-button{
+.add-listing-button {
   padding: 10px;
   margin-bottom: 20px;
   border-radius: 4px;
@@ -82,11 +83,11 @@ header {
   background-color: rgb(246, 222, 3);
 }
 
-.add-listing-button:hover{
+.add-listing-button:hover {
   background-color: rgb(236, 210, 0);
 }
 
-.modal-overlay{
+.modal-overlay {
   z-index: 1000;
   position: fixed;
   top: 0;
@@ -94,7 +95,7 @@ header {
   width: 100%;
 }
 
-.modal-container{
+.modal-container {
   z-index: 1000;
   position: fixed;
   background-color: white;
@@ -107,23 +108,23 @@ header {
   justify-content: center;
 }
 
-main{
+main {
   margin: 20px;
 }
 
-.heading{
+.heading {
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
-.search-container{
+.search-container {
   display: flex;
   justify-content: center;
   margin-bottom: 20px;
 }
 
-.search{
+.search {
   padding: 10px;
   margin: 5px 0;
   font-size: 16px;
@@ -134,7 +135,7 @@ main{
   border-bottom-right-radius: 0;
 }
 
-.search-container input{
+.search-container input {
   border-top-left-radius: 0;
   border-bottom-left-radius: 0;
 }
@@ -159,20 +160,48 @@ main{
   background: #f9f9f9;
 }
 
-.product-card img{
-  height: 200px;
-  width: auto;
+.details-button {
+  background-color: rgb(246, 222, 3);
 }
 
-.buttons{
+.details-button:hover {
+  background-color: rgb(236, 210, 0);
+}
+
+.participate {
+  background-color: #32cd32;
+}
+
+.participate:hover {
+  background-color: #28a745;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.image {
+  height: 175px;
+  width: 175px;
+  display: flex;
+  justify-content: center;
+}
+
+.image img {
+  height: 175px;
+  width: 125px;
+  object-fit: contain;
+}
+
+.buttons {
   display: flex;
   justify-content: space-between;
 }
 
-.buttons button{
+.buttons button {
   padding: 10px;
   margin-top: 20px;
   border-radius: 4px;
   font-size: 16px;
 }
 
+.no-listings-message{
+  text-align: center;
+}
