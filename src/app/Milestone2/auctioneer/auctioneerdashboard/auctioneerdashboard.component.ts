@@ -15,6 +15,7 @@ import { ListingService } from '../../../services/listing.service';
   imports: [CommonModule, FormsModule, ListProductComponent, PreviewListingComponent],
 })
 export class AuctioneerdashboardComponent implements OnInit {
+
   isAddListingModalOpen = false;
   isPreviewListingModalOpen = false;
   previewData: any = null;
@@ -148,4 +149,9 @@ export class AuctioneerdashboardComponent implements OnInit {
       }
     });
   }
+
+  navigateToDetails(productId: string): void {
+    this.router.navigate(['/details', productId]);
+  }
+
 }

@@ -51,24 +51,8 @@
   <div class="heading">
     <h2>Recent Listings</h2>
     <div class="search-container">
-      <svg
-        class="feather feather-search search"
-        fill="none"
-        height="24"
-        stroke="currentColor"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        stroke-width="2"
-        viewBox="0 0 24 24"
-        width="24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <circle cx="11" cy="11" r="8" />
-        <line x1="21" x2="16.65" y1="21" y2="16.65" />
-      </svg>
       <input
         type="text"
-        class="search-input"
         placeholder="Search"
         [(ngModel)]="searchQuery"
         (input)="searchProducts()"
@@ -82,20 +66,17 @@
         <img [src]="product.image" alt="{{ product.name }}" />
       </div>
       <div class="details">
-        <div class="info-text">
-          <h3>{{ product.name }}</h3>
+        <h3>{{ product.name }}</h3>
         <p>Starting Price: ₹{{ product.minimumprice }}</p>
-        <p>Auctioneer: {{ product.auctioneerId }}</p>
-        </div>
-        <div class="buttons">
-          <button class="details-button">Details</button>
-          <button class="participate">Participate</button>
-        </div>
+      </div>
+      <div class="buttons">
+        <button class="details-button" (click)="navigateToDetails(product.id)">Details</button>
+        <button class="participate">Participate</button>
       </div>
     </div>
   </div>
 
-  <div *ngIf="products && products.length === 0" class="no-listings-message">
+  <div *ngIf="products && products.length === 0">
     <p>No listings yet in this category.</p>
   </div>
 </main>

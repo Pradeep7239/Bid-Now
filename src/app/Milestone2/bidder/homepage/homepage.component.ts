@@ -13,15 +13,13 @@ import { ListingService } from '../../../services/listing.service';
   imports: [CommonModule, FormsModule],
 })
 export class HomepageComponent implements OnInit {
-  isAddListingModalOpen = false;
-  isPreviewListingModalOpen = false;
-  previewData: any = null;
-  searchQuery: string = '';
   username: string = '';
   email: string = '';
   role: string = '';
-  allProducts: any[] = [];
+  searchQuery: string = '';
+  activeCategory: string = 'all';
   products: any[] = [];
+  allProducts: any[] = [];
 
   constructor(
     private router: Router,
@@ -29,61 +27,40 @@ export class HomepageComponent implements OnInit {
     private listingService: ListingService
   ) {}
 
-
-  ngOnInit() {
+  ngOnInit(): void {
     this.authService.getCurrentUser().subscribe((user) => {
       this.username = user?.username || 'User';
       this.email = user?.email || 'No Email';
       this.role = user?.role || 'No Role';
-  
-      this.listingService
-        .getAllListings()
-        .then((listings) => {
-          this.allProducts = listings || [];
-          this.products = [...this.allProducts];
-        })
-        .catch((error) => console.error('Error fetching listings:', error));
+
+      this.listingService.getAllListings().then((listings) => {
+        this.allProducts = listings || [];
+        this.products = [...this.allProducts];
+      });
     });
-  }   
+  }
 
-
-  activeCategory: string = 'all';
-
-  filterProducts(category: string) {
+  filterProducts(category: string): void {
     this.activeCategory = category;
-    if (category === 'all') {
-      this.products = [...this.allProducts];
-    } else {
-      this.products = this.allProducts.filter(
-        (product) => product.category.toLowerCase() === category.toLowerCase()
-      );
-    }
+    this.products = category === 'all'
+      ? [...this.allProducts]
+      : this.allProducts.filter(
+          (product) => product.category.toLowerCase() === category.toLowerCase()
+        );
   }
 
-  openAddListingModal() {
-    this.isAddListingModalOpen = true;
-    this.isPreviewListingModalOpen = false;
-  }
-
-  closeAddListingModal() {
-    this.isAddListingModalOpen = false;
-  }
-
-  logout() {
-    this.authService.logout().subscribe({
-      next: () => {
-        this.router.navigate(['/login']);
-      },
-      error: (error) => {
-        console.error('Logout failed', error);
-      },
-    });
-  }
-
-  searchProducts() {
-    const query = this.searchQuery.trim().toLowerCase();
+  searchProducts(): void {
+    const query = this.searchQuery.toLowerCase();
     this.products = this.allProducts.filter((product) =>
       product.name.toLowerCase().includes(query)
     );
-  }  
+  }
+
+  navigateToDetails(productId: string): void {
+    this.router.navigate(['/details', productId]);
+  }
+
+  logout(): void {
+    this.authService.logout().subscribe(() => this.router.navigate(['/login']));
+  }
 }

@@ -90,7 +90,7 @@
           <p>Starting Price: ₹{{ product.minimumprice }}</p>
         </div>
         <div class="buttons">
-          <button class="details-button">View Details</button>
+          <button class="details-button" (click)="navigateToDetails(product.id)">View Details</button>
         </div>
       </div>
     </div>

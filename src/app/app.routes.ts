@@ -5,9 +5,9 @@ import { LandingpageComponent } from './Milestone1/landingpage/landingpage.compo
 import { RegisterpageComponent } from './Milestone1/registerpage/registerpage.component';
 import { LoginpageComponent } from './Milestone1/loginpage/loginpage.component';
 import { ForgotPasswordComponent } from './Milestone1/forgotpassword/forgotpassword.component';
-
 import { AuctioneerdashboardComponent } from './Milestone2/auctioneer/auctioneerdashboard/auctioneerdashboard.component';
 import { HomepageComponent } from './Milestone2/bidder/homepage/homepage.component';
+import { DetailpageComponent } from './Milestone2/detailpage/detailpage.component';
 import { authGuard } from './guards/auth.guard';
 
 export const routes: Routes = [
@@ -27,6 +27,7 @@ export const routes: Routes = [
     canActivate: [authGuard], 
     data: { role: 'Bidder' } 
   },
+  {  path: 'details/:id', component: DetailpageComponent }
 ];
 
 @NgModule({
