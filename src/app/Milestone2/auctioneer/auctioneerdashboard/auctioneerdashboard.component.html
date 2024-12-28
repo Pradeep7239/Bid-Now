@@ -85,11 +85,13 @@
         <img [src]="product.image" alt="{{ product.name }}" />
       </div>
       <div class="details">
-        <h3>{{ product.name }}</h3>
-        <p>Starting Price: ₹{{ product.minimumprice }}</p>
-      </div>
-      <div class="buttons">
-        <button class="details-button">View Details</button>
+        <div class="info-text">
+          <h3>{{ product.name }}</h3>
+          <p>Starting Price: ₹{{ product.minimumprice }}</p>
+        </div>
+        <div class="buttons">
+          <button class="details-button">View Details</button>
+        </div>
       </div>
     </div>
   </div>

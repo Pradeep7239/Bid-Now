@@ -153,13 +153,15 @@ main{
 }
 
 .product-card {
-  height: 324px;
+  height: 345px;
   width: 200px;
+  padding: 15px;
+  border-radius: 8px;
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
+  justify-content: space-between;
   align-items: center;
-  border: 1px solid #ccc;
+  border: 1px solid #cccccc;
   background: #f9f9f9;
 }
 
@@ -181,6 +183,11 @@ main{
   height: 175px;
   width: 125px;
   object-fit:contain;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
 }
 
 .buttons button{
