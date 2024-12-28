@@ -32,29 +32,22 @@ export class AuctioneerdashboardComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-    this.authService.getCurrentUser().subscribe((user) => {
-      if (user) {
-        this.username = user.username || 'User';
-        this.email = user.email || 'No Email';
-        this.role = user.role || 'No Role';
-  
-        if (this.role === 'Auctioneer') {
-          this.listingService.getListingsByAuctioneer(this.email).then((listings) => {
-            this.allProducts = listings;
-            this.products = [...this.allProducts];
-          }).catch((error) => {
-            console.error('Error fetching auctioneer listings:', error);
-          });
-        } else {
-          console.error('User is not an auctioneer.');
-          this.router.navigate(['/']);
-        }
-      } else {
-        console.error('User not logged in or user data is unavailable.');
-        this.router.navigate(['/login']);
-      }
-    });
-  }
+  this.authService.getCurrentUser().subscribe((user) => {
+    if (user && user.role === 'Auctioneer') {
+      this.username = user.username || 'User';
+      this.email = user.email || 'No Email';
+      this.role = user.role || 'No Role';
+
+      this.listingService
+        .getListingsByAuctioneer(this.email)
+        .then((listings) => {
+          this.allProducts = listings;
+          this.products = [...this.allProducts];
+        })
+        .catch((error) => console.error('Error fetching auctioneer listings:', error));
+    }
+  });
+}
 
   activeCategory: string = 'all';
 

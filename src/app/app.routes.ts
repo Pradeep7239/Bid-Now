@@ -8,6 +8,7 @@ import { ForgotPasswordComponent } from './Milestone1/forgotpassword/forgotpassw
 
 import { AuctioneerdashboardComponent } from './Milestone2/auctioneer/auctioneerdashboard/auctioneerdashboard.component';
 import { HomepageComponent } from './Milestone2/bidder/homepage/homepage.component';
+import { authGuard } from './guards/auth.guard';
 
 export const routes: Routes = [
   { path: '', component: LandingpageComponent },
@@ -17,11 +18,13 @@ export const routes: Routes = [
   { 
     path: 'auctioneer-dashboard', 
     component: AuctioneerdashboardComponent, 
+    canActivate: [authGuard], 
     data: { role: 'Auctioneer' } 
   },
   { 
     path: 'home', 
-    component: HomepageComponent,
+    component: HomepageComponent, 
+    canActivate: [authGuard], 
     data: { role: 'Bidder' } 
   },
 ];

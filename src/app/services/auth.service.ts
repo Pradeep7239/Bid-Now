@@ -10,6 +10,10 @@ export class AuthService {
   firebaseAuth = inject(Auth);
   firestore = inject(Firestore);
 
+  private isBrowser(): boolean {
+    return typeof window !== 'undefined' && typeof window.localStorage !== 'undefined';
+  }
+
   register(
     email: string,
     username: string,
@@ -23,7 +27,14 @@ export class AuthService {
           displayName: username,
         }).then(() => {
           const userRef = doc(this.firestore, `users/${userCredential.user.uid}`);
-          return setDoc(userRef, { username, email, role });
+          return setDoc(userRef, { username, email, role }).then(() => {
+            if (this.isBrowser()) {
+              localStorage.setItem('authToken', userCredential.user.refreshToken);
+              localStorage.setItem('userRole', role);
+              localStorage.setItem('userEmail', email);
+              localStorage.setItem('userUsername', username);
+            }
+          });
         });
       }
     );
@@ -46,11 +57,20 @@ export class AuthService {
           map((docSnapshot) => {
             if (docSnapshot.exists()) {
               const userData = docSnapshot.data() as { role: string };
-              return {
+              const userInfo = {
                 email: user.email || '',
                 username: user.displayName || '',
                 role: userData.role,
               };
+
+              if (this.isBrowser()) {
+                localStorage.setItem('authToken', userCredential.user.refreshToken);
+                localStorage.setItem('userRole', userData.role);
+                localStorage.setItem('userEmail', user.email || '');
+                localStorage.setItem('userUsername', user.displayName || '');
+              }
+
+              return userInfo;
             }
             return null;
           })
@@ -62,9 +82,26 @@ export class AuthService {
       })
     );
   }
-  
 
   getCurrentUser(): Observable<{ email: string; username: string; role: string } | null> {
+    if (this.isBrowser()) {
+      const storedEmail = localStorage.getItem('userEmail');
+      const storedUsername = localStorage.getItem('userUsername');
+      const storedRole = localStorage.getItem('userRole');
+      const storedToken = localStorage.getItem('authToken');
+
+      if (storedEmail && storedUsername && storedRole && storedToken) {
+        return new Observable((observer) => {
+          observer.next({
+            email: storedEmail,
+            username: storedUsername,
+            role: storedRole,
+          });
+          observer.complete();
+        });
+      }
+    }
+
     return new Observable((observer) => {
       const user = this.firebaseAuth.currentUser;
       if (user) {
@@ -93,9 +130,17 @@ export class AuthService {
     });
   }
 
+  // Logout and clear localStorage
   logout(): Observable<void> {
     return from(signOut(this.firebaseAuth)).pipe(
-      map(() => {}),
+      map(() => {
+        if (this.isBrowser()) {
+          localStorage.removeItem('authToken');
+          localStorage.removeItem('userRole');
+          localStorage.removeItem('userEmail');
+          localStorage.removeItem('userUsername');
+        }
+      }),
       catchError((error) => {
         console.error('Logout Error:', error);
         throw error;
@@ -103,6 +148,7 @@ export class AuthService {
     );
   }
 
+  // Send password reset email
   sendPasswordResetEmail(email: string): Observable<void> {
     return from(sendPasswordResetEmail(this.firebaseAuth, email)).pipe(
       catchError((error) => {

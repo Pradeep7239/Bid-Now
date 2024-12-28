@@ -32,28 +32,18 @@ export class HomepageComponent implements OnInit {
 
   ngOnInit() {
     this.authService.getCurrentUser().subscribe((user) => {
-      console.log('User Data:', user);
-      if (user) {
+      if (user && user.role === 'Bidder') {
         this.username = user.username || 'User';
         this.email = user.email || 'No Email';
         this.role = user.role || 'No Role';
   
-        console.log('Role:', this.role);
-        if (this.role === 'Bidder') {
-          console.log('Fetching all listings...');
-          this.listingService.getAllListings().then((listings) => {
-            console.log('Listings:', listings);
+        this.listingService
+          .getAllListings()
+          .then((listings) => {
             this.allProducts = listings;
-          }).catch((error) => {
-            console.error('Error fetching all listings:', error);
-          });
-        } else {
-          console.error('User is not a bidder.');
-          this.router.navigate(['/']);
-        }
-      } else {
-        console.error('User not logged in or user data is unavailable.');
-        this.router.navigate(['/login']);
+            this.products = [...this.allProducts];
+          })
+          .catch((error) => console.error('Error fetching all listings:', error));
       }
     });
   }  
