@@ -53,6 +53,8 @@ export class AuthService {
       switchMap((userCredential) => {
         const user = userCredential.user;
         const userRef = doc(this.firestore, `users/${user.uid}`);
+        console.log('Fetching user from Firestore:', user.uid);
+  
         return from(getDoc(userRef)).pipe(
           map((docSnapshot) => {
             if (docSnapshot.exists()) {
@@ -62,16 +64,19 @@ export class AuthService {
                 username: user.displayName || '',
                 role: userData.role,
               };
-
+  
+              console.log('User logged in:', userInfo);
+  
               if (this.isBrowser()) {
                 localStorage.setItem('authToken', userCredential.user.refreshToken);
                 localStorage.setItem('userRole', userData.role);
                 localStorage.setItem('userEmail', user.email || '');
                 localStorage.setItem('userUsername', user.displayName || '');
               }
-
+  
               return userInfo;
             }
+            console.warn('User document not found in Firestore');
             return null;
           })
         );
@@ -82,15 +87,15 @@ export class AuthService {
       })
     );
   }
+  
 
   getCurrentUser(): Observable<{ email: string; username: string; role: string } | null> {
     if (this.isBrowser()) {
       const storedEmail = localStorage.getItem('userEmail');
       const storedUsername = localStorage.getItem('userUsername');
       const storedRole = localStorage.getItem('userRole');
-      const storedToken = localStorage.getItem('authToken');
-
-      if (storedEmail && storedUsername && storedRole && storedToken) {
+  
+      if (storedEmail && storedUsername && storedRole) {
         return new Observable((observer) => {
           observer.next({
             email: storedEmail,
@@ -101,7 +106,7 @@ export class AuthService {
         });
       }
     }
-
+  
     return new Observable((observer) => {
       const user = this.firebaseAuth.currentUser;
       if (user) {
@@ -109,12 +114,20 @@ export class AuthService {
         getDoc(userRef)
           .then((docSnapshot) => {
             if (docSnapshot.exists()) {
-              const userData = docSnapshot.data() as { role: string };
-              observer.next({
+              const userData = docSnapshot.data() as { username: string; role: string };
+              const currentUser = {
                 email: user.email || '',
-                username: user.displayName || '',
+                username: userData.username || '',
                 role: userData.role,
-              });
+              };
+  
+              if (this.isBrowser()) {
+                localStorage.setItem('userEmail', currentUser.email);
+                localStorage.setItem('userUsername', currentUser.username);
+                localStorage.setItem('userRole', currentUser.role);
+              }
+  
+              observer.next(currentUser);
             } else {
               observer.next(null);
             }
@@ -130,7 +143,6 @@ export class AuthService {
     });
   }
 
-  // Logout and clear localStorage
   logout(): Observable<void> {
     return from(signOut(this.firebaseAuth)).pipe(
       map(() => {
@@ -148,7 +160,6 @@ export class AuthService {
     );
   }
 
-  // Send password reset email
   sendPasswordResetEmail(email: string): Observable<void> {
     return from(sendPasswordResetEmail(this.firebaseAuth, email)).pipe(
       catchError((error) => {

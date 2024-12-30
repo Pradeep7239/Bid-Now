@@ -153,5 +153,4 @@ export class AuctioneerdashboardComponent implements OnInit {
   navigateToDetails(productId: string): void {
     this.router.navigate(['/details', productId]);
   }
-
 }

@@ -1,5 +1,6 @@
-import { Firestore, collection, addDoc, query, where, getDocs, Timestamp } from '@angular/fire/firestore';
+import { Firestore, collection, addDoc, query, where, getDocs, Timestamp, collectionData, orderBy } from '@angular/fire/firestore';
 import { inject, Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
@@ -29,21 +30,15 @@ export class ListingService {
     });
   }
 
-  getAllListings(): Promise<any[]> {
+  getAllListings(): Observable<any[]> {
     const listingsRef = collection(this.firestore, 'listings');
-    return getDocs(listingsRef).then((querySnapshot) => {
-      const listings: any[] = [];
-      querySnapshot.forEach((doc) => {
-        listings.push({ id: doc.id, ...doc.data() });
-      });
-      return listings;
-    });
+    const orderedQuery = query(listingsRef, orderBy('createdAt', 'desc'));
+    return collectionData(orderedQuery, { idField: 'id' });
   }
-  
 
   getListingsByAuctioneer(email: string): Promise<any[]> {
     const listingsRef = collection(this.firestore, 'listings');
-    const q = query(listingsRef, where('auctioneerId', '==', email));
+    const q = query(listingsRef, where('auctioneerId', '==', email), orderBy('createdAt', 'desc'));
     return getDocs(q).then((querySnapshot) => {
       const listings: any[] = [];
       querySnapshot.forEach((doc) => {
@@ -52,4 +47,11 @@ export class ListingService {
       return listings;
     });
   }
+
+  getParticipantsForListing(listingId: string): Observable<any[]> {
+    const usersRef = collection(this.firestore, 'users');
+    const participantsQuery = query(usersRef, where('participatingIn', '==', listingId));
+    return collectionData(participantsQuery, { idField: 'id' });
+  }
+  
 }

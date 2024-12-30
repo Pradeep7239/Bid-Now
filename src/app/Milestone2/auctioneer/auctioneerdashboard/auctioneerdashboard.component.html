@@ -37,6 +37,12 @@
         >
           Art & Handirafts
         </button>
+        <button
+          [class.active]="activeCategory === 'furniture'"
+          (click)="filterProducts('furniture')"
+        >
+          Furniture
+        </button>
         <button (click)="logout()">Logout</button>
       </div>
     </div>

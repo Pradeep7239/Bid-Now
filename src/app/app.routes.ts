@@ -8,6 +8,7 @@ import { ForgotPasswordComponent } from './Milestone1/forgotpassword/forgotpassw
 import { AuctioneerdashboardComponent } from './Milestone2/auctioneer/auctioneerdashboard/auctioneerdashboard.component';
 import { HomepageComponent } from './Milestone2/bidder/homepage/homepage.component';
 import { DetailpageComponent } from './Milestone2/detailpage/detailpage.component';
+import { BidpageComponent } from './Milestone2/bidder/bidpage/bidpage.component';
 import { authGuard } from './guards/auth.guard';
 
 export const routes: Routes = [
@@ -15,19 +16,10 @@ export const routes: Routes = [
   { path: 'register', component: RegisterpageComponent },
   { path: 'login', component: LoginpageComponent },
   { path: 'password-recovery', component: ForgotPasswordComponent },
-  { 
-    path: 'auctioneer-dashboard', 
-    component: AuctioneerdashboardComponent, 
-    canActivate: [authGuard], 
-    data: { role: 'Auctioneer' } 
-  },
-  { 
-    path: 'home', 
-    component: HomepageComponent, 
-    canActivate: [authGuard], 
-    data: { role: 'Bidder' } 
-  },
-  {  path: 'details/:id', component: DetailpageComponent }
+  { path: 'auctioneer-dashboard', component: AuctioneerdashboardComponent, canActivate: [authGuard], data: { role: 'Auctioneer' } },
+  { path: 'home', component: HomepageComponent, canActivate: [authGuard], data: { role: 'Bidder' } },
+  { path: 'details/:id', component: DetailpageComponent },
+  { path: 'bidpage/:id', component: BidpageComponent },
 ];
 
 @NgModule({

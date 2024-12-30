@@ -28,17 +28,27 @@ export class HomepageComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.authService.getCurrentUser().subscribe((user) => {
-      this.username = user?.username || 'User';
-      this.email = user?.email || 'No Email';
-      this.role = user?.role || 'No Role';
-
-      this.listingService.getAllListings().then((listings) => {
-        this.allProducts = listings || [];
-        this.products = [...this.allProducts];
-      });
+    this.authService.getCurrentUser().subscribe({
+      next: (user) => {
+        this.username = user?.username || 'User';
+        this.email = user?.email || 'No Email';
+        this.role = user?.role || 'No Role';
+  
+        this.listingService.getAllListings().subscribe({
+          next: (listings) => {
+            this.allProducts = listings || [];
+            this.products = [...this.allProducts];
+          },
+          error: (err) => {
+            console.error('Error fetching listings:', err);
+          },
+        });
+      },
+      error: (err) => {
+        console.error('Error fetching user:', err);
+      },
     });
-  }
+  }  
 
   filterProducts(category: string): void {
     this.activeCategory = category;
@@ -58,6 +68,10 @@ export class HomepageComponent implements OnInit {
 
   navigateToDetails(productId: string): void {
     this.router.navigate(['/details', productId]);
+  }
+
+  navigateToBidSession(productId: string): void {
+    this.router.navigate(['/bidpage', productId]);
   }
 
   logout(): void {
